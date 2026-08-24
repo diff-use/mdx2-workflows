@@ -24,7 +24,7 @@ RUN mkdir -p /opt/conda
 WORKDIR /home/dev
 
 ARG MDX2_COMMIT
-RUN git clone https://github.com/diff-use/mdx2.git /tmp/mdx2 && \
+RUN git clone https://github.com/prism-science/mdx2.git /tmp/mdx2 && \
     cd /tmp/mdx2 && git checkout ${MDX2_COMMIT} && \
     cp /tmp/mdx2/env.yaml /home/dev/env.yaml
 

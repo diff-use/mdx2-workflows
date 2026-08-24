@@ -14,7 +14,7 @@ dependencies = [
 ]
 
 [project.urls]
-repository = "https://github.com/diff-use/mdx2-workflows"
+repository = "https://github.com/prism-science/mdx2-workflows"
 
 [project.scripts]
 "mdx2_workflows.pipeline" = "mdx2_workflows.pipeline:main"
