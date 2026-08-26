@@ -1,6 +1,6 @@
 # mdx2-workflows
 
-The repository contains the infrastructure and data processing workflows for [mdx2](https://github.com/diff-use/mdx2) to process diffuse x-ray crystallography data in an automated fashion. Though not necessary for running mdx2, users will benefit from the various data pipelines and custom pipeline feature in [Prefect](https://www.prefect.io/). Additionally, `.github` primarily houses GitHub actions to ensure changes won't disrupt the current version of mdx2-workflows, and secondarily provides transparency on the latest Dockerfile version published on [Docker Hub](https://hub.docker.com/repository/docker/diffuseproject/mdx2/general).
+The repository contains the infrastructure and data processing workflows for [mdx2](https://github.com/prism-science/mdx2) to process diffuse x-ray crystallography data in an automated fashion. Though not necessary for running mdx2, users will benefit from the various data pipelines and custom pipeline feature in [Prefect](https://www.prefect.io/). Additionally, `.github` primarily houses GitHub actions to ensure changes won't disrupt the current version of mdx2-workflows, and secondarily provides transparency on the latest Dockerfile version published on [Docker Hub](https://hub.docker.com/repository/docker/diffuseproject/mdx2/general).
 
 ## Prerequisites
 
@@ -9,7 +9,7 @@ The repository contains the infrastructure and data processing workflows for [md
 ## Quick Start
 
 ```bash
-git clone https://github.com/diff-use/mdx2-workflows.git
+git clone https://github.com/prism-science/mdx2-workflows.git
 cd mdx2-workflows
 docker compose up --build
 ```
@@ -39,7 +39,7 @@ docker compose up --build
 <!-- TODO(mdx2-versioning): Once the mdx2 GHA docker.yml tags images on release,
 document available tags here. -->
 <!-- TODO(mdx2-releases): Once GitHub releases exist, link to
-https://github.com/diff-use/mdx2/releases for changelogs. -->
+https://github.com/prism-science/mdx2/releases for changelogs. -->
 
 ### Build from source — for development
 

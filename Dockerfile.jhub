@@ -21,7 +21,7 @@ FROM mambaorg/micromamba:1.5.5 AS micromamba_stage
 # MDX2_COMMIT is on a deleted branch (`feat/jupyterhub-singleuser`, PR #56) and
 # is only reachable via the PR head ref `refs/pull/56/head`. We fetch that ref
 # explicitly because default `git clone` doesn't fetch refs/pull/* refs.
-# TODO: ask diff-use/mdx2 maintainers to create a durable tag for this commit
+# TODO: ask prism-science/mdx2 maintainers to create a durable tag for this commit
 # (e.g. `singleuser-source-pin`) so we can drop the PR-ref dependency.
 FROM debian:stable-slim AS source_stage
 ARG MDX2_COMMIT
@@ -29,7 +29,7 @@ ARG MDX2_PR_REF=pull/56/head
 RUN apt-get update \
  && apt-get install -y --no-install-recommends ca-certificates git \
  && rm -rf /var/lib/apt/lists/*
-RUN git clone https://github.com/diff-use/mdx2.git /tmp/mdx2 \
+RUN git clone https://github.com/prism-science/mdx2.git /tmp/mdx2 \
  && cd /tmp/mdx2 \
  && git fetch origin "${MDX2_PR_REF}:refs/heads/source-pin" \
  && git checkout "${MDX2_COMMIT}" \

@@ -65,14 +65,14 @@ Use this when mdx2 ships a new version and you want JupyterHub users to get it.
 mdx2 currently has no git tags (as of writing), so you pin to a commit SHA. Find the latest main HEAD:
 
 ```bash
-gh api /repos/diff-use/mdx2/commits/main --jq '.sha'
+gh api /repos/prism-science/mdx2/commits/main --jq '.sha'
 # → e.g. 07f074a3304baed3427a9cbf18b311f82af6af37
 ```
 
 Verify the commit's `mdx2/VERSION`:
 
 ```bash
-gh api '/repos/diff-use/mdx2/contents/mdx2/VERSION?ref=07f074a3304baed3427a9cbf18b311f82af6af37' --jq '.content' | base64 -d
+gh api '/repos/prism-science/mdx2/contents/mdx2/VERSION?ref=07f074a3304baed3427a9cbf18b311f82af6af37' --jq '.content' | base64 -d
 # → 1.0.4
 ```
 
@@ -87,7 +87,7 @@ The current Dockerfile.jhub has special-case logic to fetch `refs/pull/56/head` 
  RUN apt-get update \
   && apt-get install -y --no-install-recommends ca-certificates git \
   && rm -rf /var/lib/apt/lists/*
- RUN git clone https://github.com/diff-use/mdx2.git /tmp/mdx2 \
+ RUN git clone https://github.com/prism-science/mdx2.git /tmp/mdx2 \
   && cd /tmp/mdx2 \
 - && git fetch origin "${MDX2_PR_REF}:refs/heads/source-pin" \
   && git checkout "${MDX2_COMMIT}" \
@@ -142,7 +142,7 @@ Same as the original PR #1 flow. CI on the PR will build (no push). On merge to 
 
 #### 6. Webapp cutover
 
-Single-line PR against `diff-use/webapp`:
+Single-line PR against `prism-science/webapp`:
 
 ```diff
 -jupyterhub_notebook_image_tag: str = "1.0.2-1"
@@ -155,7 +155,7 @@ at `app/config.py:217`. Merge through normal review process.
 
 After webapp deploys, restart the JupyterHub user notebook from the Hub Control Panel → Stop My Server → Start My Server. KubeSpawner pulls fresh because `imagePullPolicy: Always`.
 
-> **Note on `<sampleworks-host>`**: this is the SSH endpoint of the Voltage Park machine that hosts the sampleworks k3s cluster. The actual hostname/IP is in the `diff-use/infra` Pulumi config (private repo); ask a maintainer or grep the infra repo for `sampleworks` to find it.
+> **Note on `<sampleworks-host>`**: this is the SSH endpoint of the Voltage Park machine that hosts the sampleworks k3s cluster. The actual hostname/IP is in the `prism-science/infra` Pulumi config (private repo); ask a maintainer or grep the infra repo for `sampleworks` to find it.
 
 ```bash
 ssh diffuse@<sampleworks-host> \
@@ -295,7 +295,7 @@ Two checks:
 | mdx2 source pin | `327bf6e1541e3e0b63a22c8aff100b92c4aa6e39` (PR #56 head, deleted branch) | `MDX2_COMMIT` in `.github/workflows/docker.yml` |
 | Conda env source | `jhub-env.lock` (385 packages, conda-forge linux-64) | repo root |
 | pip pins | `jupyterhub==5.4.3`, `jupyter-vscode-proxy==0.7` | `Dockerfile.jhub` |
-| Webapp consumer | `jupyterhub_notebook_image_tag` setting | `diff-use/webapp:app/config.py:217` |
+| Webapp consumer | `jupyterhub_notebook_image_tag` setting | `prism-science/webapp:app/config.py:217` |
 
 ## Suggested follow-ups (not required for any specific upgrade)
 

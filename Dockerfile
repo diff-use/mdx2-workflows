@@ -4,7 +4,7 @@
 # TODO(mdx2-versioning): Available tags at:
 # https://hub.docker.com/repository/docker/diffuseproject/mdx2/tags
 # TODO(mdx2-releases): Pin to a release tag once GitHub releases exist:
-# https://github.com/diff-use/mdx2/releases
+# https://github.com/prism-science/mdx2/releases
 ARG MDX2_IMAGE_TAG=1.0.0
 FROM diffuseproject/mdx2:${MDX2_IMAGE_TAG}
 
